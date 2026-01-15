@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Mel | SANT'DESIGN</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variables de couleurs et polices - Version renforcée */
+        :root {
+            --rouge-principal: #9E2A2B;
+            --rouge-secondaire: #7A1F20;
+            --rouge-clair: #C44536;
+            --marron-principal: #3C2A21;
+            --marron-secondaire: #5C4D3C;
+            --marron-clair: #8A715E;
+            --beige: #F5F1ED;
+            --beige-clair: #FAF7F3;
+            --blanc: #FFFFFF;
+            --ombre: rgba(60, 42, 33, 0.15);
+            
+            --font-titre: 'Playfair Display', serif;
+            --font-texte: 'Raleway', sans-serif;
+        }
+        
+        /* Réinitialisation */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-texte);
+            color: var(--marron-principal);
+            background-color: var(--beige-clair);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: var(--font-titre);
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Menu fixe - Rouge dominant */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--rouge-principal);
+            box-shadow: 0 4px 20px rgba(158, 42, 43, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-titre);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blanc);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .logo-img-header {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid var(--beige);
+            object-fit: cover;
+        }
+        
+        .logo span {
+            color: var(--beige);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--blanc);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--beige);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--beige);
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--blanc);
+        }
+        
+        /* Sections communes */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--marron-principal);
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .section-title h2::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--rouge-principal);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--marron-principal);
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Section Accueil - Marron dominant */
+        #accueil {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            background-color: var(--marron-principal);
+            background: linear-gradient(rgba(60, 42, 33, 0.95), rgba(60, 42, 33, 0.95)), 
+                        url('https://images.unsplash.com/photo-1520006403909-838d6b92c22e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            color: var(--beige);
+        }
+        
+        .accueil-content {
+            max-width: 800px;
+        }
+        
+        .logo-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .logo-img-main {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid var(--rouge-principal);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            margin: 0 auto 30px;
+            display: block;
+            background-color: var(--marron-secondaire);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Instruction pour changer le logo */
+        .logo-instruction {
+            font-size: 0.9rem;
+            margin-top: 10px;
+            color: var(--beige);
+            opacity: 0.8;
+            font-style: italic;
+        }
+        
+        .logo-img-main::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--beige);
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+        
+        .accueil-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--beige);
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .accueil-content h1 span {
+            color: var(--rouge-clair);
+            position: relative;
+        }
+        
+        .accueil-content h1 span::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--rouge-clair);
+            bottom: 5px;
+            left: 0;
+        }
+        
+        .accueil-content p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--beige);
+            background-color: rgba(158, 42, 43, 0.2);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--rouge-principal);
+        }
+        
+        /* Section Galerie - Optimisée pour images 50-200Ko */
+        #galerie {
+            background-color: var(--beige-clair);
+            position: relative;
+        }
+        
+        #galerie::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--rouge-principal), var(--marron-principal));
+        }
+        
+        .galerie-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .galerie-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .galerie-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 280px;
+            background-color: var(--beige);
+            border: 1px solid rgba(60, 42, 33, 0.1);
+        }
+        
+        .galerie-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(158, 42, 43, 0.2);
+            border-color: var(--rouge-principal);
+            z-index: 2;
+        }
+        
+        .galerie-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+        
+        .galerie-item:hover .galerie-img {
+            transform: scale(1.08);
+        }
+        
+        .galerie-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(60, 42, 33, 0.7), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .galerie-item:hover .galerie-overlay {
+            opacity: 1;
+        }
+        
+        .galerie-number {
+            color: var(--beige);
+            font-family: var(--font-titre);
+            font-size: 1.5rem;
+            font-weight: 600;
+            background-color: rgba(158, 42, 43, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Indicateur de chargement pour images */
+        .image-loading {
+            background: linear-gradient(90deg, var(--beige) 25%, var(--marron-clair) 50%, var(--beige) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Section Contact - Rouge dominant */
+        #contact {
+            text-align: center;
+            background-color: var(--rouge-principal);
+            background: linear-gradient(135deg, var(--rouge-principal) 0%, var(--marron-principal) 100%);
+            color: var(--beige);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--marron-principal), var(--rouge-principal));
+        }
+        
+        #contact .section-title h2 {
+            color: var(--beige);
+        }
+        
+        #contact .section-title h2::before {
+            background-color: var(--beige);
+        }
+        
+        #contact .section-title h2::after {
+            background-color: var(--beige);
+            opacity: 0.7;
+        }
+        
+        .contact-description {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.2rem;
+            color: var(--beige);
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 250px;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .contact-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+        
+        .contact-btn:hover::before {
+            left: 100%;
+        }
+        
+        .contact-btn i {
+            margin-right: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .whatsapp-btn {
+            background-color: var(--marron-principal);
+            color: var(--beige);
+            border: 2px solid var(--marron-secondaire);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: var(--marron-secondaire);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .email-btn {
+            background-color: var(--beige);
+            color: var(--rouge-principal);
+            border: 2px solid var(--beige);
+        }
+        
+        .email-btn:hover {
+            background-color: transparent;
+            color: var(--beige);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--marron-principal);
+            color: var(--beige);
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--rouge-principal), var(--marron-principal));
+        }
+        
+        footer p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .footer-logo {
+            font-family: var(--font-titre);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--beige);
+        }
+        
+        .footer-logo span {
+            color: var(--rouge-clair);
+        }
+        
+        /* Responsive */
+        @media screen and (max-width: 1200px) {
+            .galerie-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .galerie-item {
+                height: 250px;
+            }
+        }
+        
+        @media screen and (max-width: 992px) {
+            .accueil-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .accueil-content p {
+                font-size: 1.2rem;
+            }
+            
+            .galerie-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .galerie-item {
+                height: 220px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--rouge-secondaire);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: left 0.3s ease;
+                box-shadow: 0 10px 20px var(--ombre);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.3rem;
+            }
+            
+            .accueil-content h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .galerie-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .galerie-item {
+                height: 200px;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .accueil-content h1 {
+                font-size: 2rem;
+            }
+            
+            .logo-img-main {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .accueil-content p {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .galerie-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .galerie-item {
+                height: 180px;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media screen and (max-width: 400px) {
+            .galerie-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .galerie-item {
+                height: 220px;
+            }
+        }
+        
+        /* Animation au scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Élément décoratif supplémentaire */
+        .decorative-line {
+            height: 3px;
+            width: 100px;
+            background: linear-gradient(to right, var(--rouge-principal), var(--marron-principal));
+            margin: 30px auto;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu fixe -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#accueil" class="logo">
+                    
+                    <img src="Logo.jpg" alt="Logo Styliste" class="logo-img-header" id="header-logo">
+                    MEL<span>SANT'DESIGN</span>
+                </a>
+                
+                <div class="menu-toggle" id="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Accueil -->
+    <section id="accueil">
+        <div class="container">
+            <div class="accueil-content fade-in">
+                <div class="logo-container">
+                    <!-- Logo principal - facile à remplacer -->
+                    <img src="Logo.jpg" alt="Logo Styliste" class="logo-img-main" id="main-logo">
+                    
+                </div>
+                <h1>Créations <span>Exclusives</span> en Mode & Design</h1>
+                <div class="decorative-line"></div>
+                <p>Styliste passionnée, je crée des pièces uniques qui fusionnent l'élégance contemporaine et le savoir-faire artisanal. Mon univers s'inspire des textures riches, des couleurs profondes et des formes audacieuses pour révéler la personnalité à travers le vêtement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Galerie - Optimisée pour images 50-200Ko -->
+    <section id="galerie">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Mes Projets</h2>
+            </div>
+            
+            <div class="galerie-container fade-in">
+                <!-- Première ligne - 5 images -->
+                <div class="galerie-row">
+                    <div class="galerie-item">
+                        <img src="1.jpg" alt="Projet 1" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">1</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="2.jpg" alt="Projet 2" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">2</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="3.jpg" alt="Projet 3" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">3</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="4.jpg" alt="Projet 4" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">4</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deuxième ligne - 5 images -->
+                <div class="galerie-row">
+                    <div class="galerie-item">
+                        <img src="5.jpg" alt="Projet 5" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">5</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="6.jpg" alt="Projet 6" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">6</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="7.jpg" alt="Projet 7" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">7</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="8.jpg" alt="Projet 8" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">8</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Troisième ligne - 5 images -->
+                <div class="galerie-row">
+                    <div class="galerie-item">
+                        <img src="9.jpg" alt="Projet 9" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">9</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="10.jpg" alt="Projet 10" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">10</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="11.jpg" alt="Projet 11" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">11</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="12.jpg" alt="Projet 12" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">12</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quatrième ligne - 5 images -->
+                <div class="galerie-row">
+                    <div class="galerie-item">
+                        <img src="13.jpg" alt="Projet 13" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">13</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="14.jpeg" alt="Projet 14" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">14</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="15.jpeg" alt="Projet 15" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">15</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="16.jpeg" alt="Projet 16" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">16</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cinquième ligne - 10 images -->
+                <div class="galerie-row">
+                    <div class="galerie-item">
+                        <img src="17.jpeg" alt="Projet 17" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">17</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="18.jpeg" alt="Projet 18" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">18</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="19.jpeg" alt="Projet 19" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">19</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="20.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">20</div>
+                        </div>
+                    </div>
+                    <div class="galerie-item">
+                        <img src="21.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">21</div>
+                        </div>
+                    </div>
+                     <div class="galerie-item">
+                        <img src="22.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">22</div>
+                        </div>
+                    </div>
+                     <div class="galerie-item">
+                        <img src="23.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">23</div>
+                        </div>
+                    </div>
+                     <div class="galerie-item">
+                        <img src="24.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">24</div>
+                        </div>
+                    </div>
+                     <div class="galerie-item">
+                        <img src="25.jpeg" alt="Projet 20" class="galerie-img">
+                        <div class="galerie-overlay">
+                            <div class="galerie-number">25</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="decorative-line" style="margin-top: 40px;"></div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Contact</h2>
+            </div>
+            
+            <p class="contact-description fade-in">Pour discuter d'un projet de collaboration, une création sur mesure ou toute demande concernant mes collections, n'hésitez pas à me contacter directement via WhatsApp ou email. Je réponds généralement sous 24h.</p>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/+22953288727?text=Bonjour%2C%20je%20vous%20contacte%20pour%20une%20collaboration%20sur%20une%20cr%C3%A9ation%20de%20mode" target="_blank" class="contact-btn whatsapp-btn fade-in">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                
+                <a href="mailto:melvinadamathasantana@gmail.com?subject=Demande%20de%20collaboration%20mode&body=Bonjour,%20je%20vous%20contacte%20pour%20une%20collaboration%20sur%20un%20projet%20de%20mode." class="contact-btn email-btn fade-in">
+                    <i class="far fa-envelope"></i> Email
+                </a>
+            </div>
+            
+            <div class="decorative-line" style="margin-top: 60px;"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MEL<span>SANT'DESIGN</span></div>
+            <p>&copy; <span id="current-year"></span> Portfolio Styliste. Tous droits réservés.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">MEL SANT'DESIGN - Créations exclusives sur mesure</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Animation au scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const appearOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        // Initialiser l'année dans le footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Appeler la fonction au chargement et au scroll
+        window.addEventListener('load', appearOnScroll);
+        window.addEventListener('scroll', appearOnScroll);
+        
+        // Menu fixe qui change au scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '0';
+                header.style.boxShadow = '0 8px 25px rgba(158, 42, 43, 0.4)';
+            } else {
+                header.style.padding = '';
+                header.style.boxShadow = '0 4px 20px rgba(158, 42, 43, 0.3)';
+            }
+        });
+        
+        // Optimisation du chargement des images
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.galerie-img');
+            
+            // Observer pour charger les images quand elles sont visibles
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        const src = img.getAttribute('data-src') || img.src;
+                        
+                        // Simuler un léger délai de chargement pour les petites images
+                        setTimeout(() => {
+                            img.src = src;
+                            img.classList.remove('image-loading');
+                        }, 100);
+                        
+                        observer.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '50px 0px',
+                threshold: 0.1
+            });
+            
+            images.forEach(img => {
+                observer.observe(img);
+            });
+            
+            // Effet hover amélioré
+            const galleryItems = document.querySelectorAll('.galerie-item');
+            galleryItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+            
+        });
+    </script>
+</body>
+</html>
